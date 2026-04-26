@@ -1,0 +1,329 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.lp{max-width:860px;margin:0 auto;padding:0 24px}
+.badge{display:inline-block;background:#E6F1FB;color:#185FA5;font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:36px;font-weight:500;line-height:1.2;margin-bottom:16px;color:var(--color-text-primary)}
+h2{font-size:22px;font-weight:500;margin-bottom:12px;color:var(--color-text-primary)}
+h3{font-size:16px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)}
+p{font-size:15px;line-height:1.7;color:var(--color-text-secondary)}
+.section{padding:40px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.section:last-child{border-bottom:none}
+
+.hero{padding:48px 0 36px;text-align:center}
+.hero h1{font-size:38px;max-width:640px;margin:0 auto 16px}
+.hero p{font-size:16px;max-width:520px;margin:0 auto 28px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.btn-primary{background:#185FA5;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:0.5px solid #185FA5}
+.btn-secondary{background:transparent;color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);padding:12px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
+.trust-bar{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.trust-item{font-size:12px;color:var(--color-text-tertiary);display:flex;align-items:center;gap:5px}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--color-text-tertiary)}
+
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.pain-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.pain-card .icon{font-size:16px;margin-bottom:8px}
+.pain-card h3{font-size:14px;font-weight:500;margin-bottom:4px}
+.pain-card p{font-size:13px;line-height:1.6}
+
+.agitate-box{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:var(--border-radius-lg);padding:20px 24px;margin-top:20px}
+.agitate-box p{color:#501313;font-size:14px;line-height:1.7}
+.agitate-list{margin-top:12px;display:grid;gap:8px}
+.agitate-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#A32D2D}
+.agitate-dot{width:6px;height:6px;min-width:6px;border-radius:50%;background:#E24B4A;margin-top:6px}
+
+.solution-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;align-items:start}
+.solution-text p{font-size:15px;line-height:1.7;margin-bottom:12px}
+.outcome-list{display:grid;gap:8px}
+.outcome-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;background:var(--color-background-secondary);padding:10px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)}
+.check{color:#3B6D11;font-size:14px;font-weight:500;min-width:16px}
+
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.benefit-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.benefit-label{font-size:10px;font-weight:500;color:#185FA5;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+.benefit-card h3{font-size:14px;font-weight:500;margin-bottom:4px}
+.benefit-card p{font-size:12px;line-height:1.6;color:var(--color-text-secondary)}
+.feature-tag{display:inline-block;font-size:11px;color:var(--color-text-tertiary);background:var(--color-background-secondary);padding:2px 8px;border-radius:4px;margin-top:8px;border:0.5px solid var(--color-border-tertiary)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.step{text-align:center;padding:20px 16px}
+.step-num{width:36px;height:36px;border-radius:50%;background:#E6F1FB;color:#185FA5;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.step h3{font-size:14px;margin-bottom:6px}
+.step p{font-size:13px}
+.step-connector{border-top:0.5px dashed var(--color-border-tertiary);flex:1;margin-top:0}
+
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.testimonial{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.quote{font-size:14px;line-height:1.7;color:var(--color-text-secondary);margin-bottom:12px;font-style:italic}
+.author{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.author-role{font-size:11px;color:var(--color-text-tertiary)}
+.stars{color:#BA7517;font-size:12px;margin-bottom:8px}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:16px;text-align:center}
+.metric-num{font-size:28px;font-weight:500;color:#185FA5;margin-bottom:4px}
+.metric-label{font-size:12px;color:var(--color-text-secondary)}
+
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.diff-col h3{font-size:14px;font-weight:500;margin-bottom:12px;padding:8px 12px;border-radius:var(--border-radius-md)}
+.diff-col.old h3{background:#FCEBEB;color:#A32D2D}
+.diff-col.new h3{background:#EAF3DE;color:#3B6D11}
+.diff-items{display:grid;gap:6px}
+.diff-item{font-size:13px;color:var(--color-text-secondary);display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.diff-item:last-child{border-bottom:none}
+.x-icon{color:#E24B4A;min-width:14px;font-size:13px}
+.y-icon{color:#639922;min-width:14px;font-size:13px}
+
+.final-cta{text-align:center;padding:48px 0;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);margin-top:0}
+.final-cta h2{font-size:26px;max-width:520px;margin:0 auto 12px}
+.final-cta p{max-width:420px;margin:0 auto 28px}
+.cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-ghost{background:transparent;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);padding:11px 20px;border-radius:8px;font-size:13px;cursor:pointer}
+.section-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:0.5px solid var(--color-border-tertiary);max-width:860px;margin:0 auto}
+.logo{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.logo span{color:#185FA5}
+.nav-cta{background:#185FA5;color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer}
+@media(max-width:600px){
+  .solution-intro{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .diff-grid{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .hero h1{font-size:26px}
+}
+</style>
+
+<h2 class="sr-only">PayrollPH — Philippine Payroll and HR Management Software Landing Page</h2>
+
+<nav class="nav">
+  <div class="logo">Payroll<span>PH</span></div>
+  <button class="nav-cta">Book a Free Demo</button>
+</nav>
+
+<div class="lp">
+
+  <div class="hero section" style="border-bottom:0.5px solid var(--color-border-tertiary)">
+    <div class="badge">Built for Philippine Businesses</div>
+    <h1>Run Payroll in Minutes. Stay Compliant. Always.</h1>
+    <p>The cloud-based payroll and HR platform designed for Philippine SMEs — automates BIR, SSS, PhilHealth, and Pag-IBIG compliance so your team can focus on growth.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary">Start Free 30-Day Trial</button>
+      <button class="btn-secondary">Book a Demo →</button>
+    </div>
+    <div class="trust-bar">
+      <span class="trust-item">No credit card required</span>
+      <span class="dot"></span>
+      <span class="trust-item">Setup in under 1 hour</span>
+      <span class="dot"></span>
+      <span class="trust-item">BIR-compliant by default</span>
+      <span class="dot"></span>
+      <span class="trust-item">Local support team</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Problem</div>
+    <h2>Managing Payroll Manually Is Costing You More Than You Think</h2>
+    <p>Every payroll cycle, Philippine businesses face the same frustrations — and accept them as normal. They shouldn't be.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="icon">📋</div>
+        <h3>Spreadsheet chaos</h3>
+        <p>Hours spent on manual computation across multiple sheets, prone to human error every single month.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">📅</div>
+        <h3>Compliance anxiety</h3>
+        <p>Keeping up with BIR tax tables, SSS contribution schedule changes, and PhilHealth rate updates is a full-time job.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">👤</div>
+        <h3>Scattered HR records</h3>
+        <p>Employee contracts, leave balances, and 201 files buried in folders, inboxes, and memory.</p>
+      </div>
+      <div class="pain-card">
+        <div class="icon">💸</div>
+        <h3>Late statutory filings</h3>
+        <p>Missing BIR 1601-C or SSS deadlines means penalties — and the stress of fixing them after the fact.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Risk</div>
+    <h2>The Hidden Cost of Doing Nothing</h2>
+    <p>Manual payroll isn't just inefficient — it's a liability that quietly compounds over time.</p>
+    <div class="agitate-box">
+      <p style="font-weight:500;color:#791F1F;margin-bottom:10px">Left unaddressed, these problems escalate:</p>
+      <div class="agitate-list">
+        <div class="agitate-item"><div class="agitate-dot"></div><span>BIR audit findings from incorrect withholding tax computation — penalties start at ₱1,000 per return and escalate fast.</span></div>
+        <div class="agitate-item"><div class="agitate-dot"></div><span>Employee trust erosion when salaries are late, incorrect, or payslips go unexplained.</span></div>
+        <div class="agitate-item"><div class="agitate-dot"></div><span>Your HR and finance staff spending 3–5 days per payroll cycle on data encoding instead of strategic work.</span></div>
+        <div class="agitate-item"><div class="agitate-dot"></div><span>Statutory underpayments to SSS, PhilHealth, and Pag-IBIG that surface during DOLE inspections.</span></div>
+        <div class="agitate-item"><div class="agitate-dot"></div><span>Zero audit trail — when something goes wrong, there's no system to trace what happened and when.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">The Solution</div>
+    <h2>Introducing PayrollPH — Payroll and HR, Finally Under Control</h2>
+    <div class="solution-intro">
+      <div class="solution-text">
+        <p>PayrollPH is a cloud-based payroll and HR platform built specifically for Philippine businesses — from 10-person startups to 500-person enterprises.</p>
+        <p>It handles the complexity of Philippine labor law, statutory contributions, and tax compliance automatically, so your HR and finance teams can close payroll in minutes — not days.</p>
+        <p>No more spreadsheets. No more missed deadlines. No more guesswork.</p>
+      </div>
+      <div class="outcome-list">
+        <div class="outcome-item"><span class="check">✓</span><span>Payroll processed in under 15 minutes</span></div>
+        <div class="outcome-item"><span class="check">✓</span><span>Automatic BIR, SSS, PhilHealth, Pag-IBIG computation</span></div>
+        <div class="outcome-item"><span class="check">✓</span><span>Digital payslips sent directly to employees</span></div>
+        <div class="outcome-item"><span class="check">✓</span><span>Leave, attendance, and 201 files in one place</span></div>
+        <div class="outcome-item"><span class="check">✓</span><span>Government form generation (BIR 2316, SSS R3, more)</span></div>
+        <div class="outcome-item"><span class="check">✓</span><span>Full audit trail for every payroll run</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Benefits + Features</div>
+    <h2>What You Actually Get</h2>
+    <p>Every feature exists to save your team time, reduce risk, and give you confidence every payroll cycle.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-label">Save Time</div>
+        <h3>Automated Payroll Processing</h3>
+        <p>Compute net pay, deductions, and taxes in one click. Handles regular, contractual, and part-time employees.</p>
+        <span class="feature-tag">Multi-payroll schedule support</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-label">Stay Compliant</div>
+        <h3>Always-Updated Tax Tables</h3>
+        <p>BIR TRAIN Law rates, SSS, PhilHealth, and Pag-IBIG schedules update automatically — no manual tracking.</p>
+        <span class="feature-tag">TRAIN Law compliant</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-label">Reduce Errors</div>
+        <h3>Government Form Generator</h3>
+        <p>Generate BIR 1601-C, 2316, SSS R3, PhilHealth RF-1, and Pag-IBIG remittance reports — ready to file.</p>
+        <span class="feature-tag">Export-ready formats</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-label">Empower Employees</div>
+        <h3>Employee Self-Service Portal</h3>
+        <p>Staff can view payslips, file leave requests, and access their records anytime — reducing HR queries by up to 60%.</p>
+        <span class="feature-tag">Mobile-accessible</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-label">Stay Organized</div>
+        <h3>Digital 201 File Management</h3>
+        <p>Store contracts, performance reviews, and onboarding documents securely in the cloud — searchable and access-controlled.</p>
+        <span class="feature-tag">Role-based permissions</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-label">Make Better Decisions</div>
+        <h3>HR Analytics Dashboard</h3>
+        <p>Track headcount, payroll costs, leave utilization, and turnover trends — all in a real-time dashboard built for managers.</p>
+        <span class="feature-tag">Exportable reports</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">How It Works</div>
+    <h2>Up and Running in Three Steps</h2>
+    <p>No lengthy implementation. No expensive consultants. Just a straightforward setup designed for non-technical teams.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Set Up Your Company</h3>
+        <p>Import your employee roster, configure pay schedules, and connect your existing attendance system or use ours. Done in under an hour.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Run Your First Payroll</h3>
+        <p>Review computed pay, deductions, and government contributions. Approve with one click. PayrollPH handles the math — guaranteed accurate.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>File and Pay with Confidence</h3>
+        <p>Download pre-filled government forms, send digital payslips, and maintain a complete audit trail — every payroll, every cycle.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Social Proof</div>
+    <h2>Trusted by Philippine Businesses Like Yours</h2>
+    <div class="metrics">
+      <div class="metric-card"><div class="metric-num">1,200+</div><div class="metric-label">Companies on PayrollPH</div></div>
+      <div class="metric-card"><div class="metric-num">98%</div><div class="metric-label">Payroll accuracy rate</div></div>
+      <div class="metric-card"><div class="metric-num">₱0</div><div class="metric-label">BIR penalties for active users</div></div>
+      <div class="metric-card"><div class="metric-num">4.8/5</div><div class="metric-label">Average customer rating</div></div>
+    </div>
+    <div class="testimonials" style="margin-top:16px">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Before PayrollPH, payroll took my team three full days. Now we close it on the same afternoon. The BIR form generation alone saves us hours every quarter.</p>
+        <div class="author">Maria Santos</div>
+        <div class="author-role">HR Manager — 120-person retail chain, Metro Manila</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">We were terrified of a BIR audit. PayrollPH gave us the audit trail and accurate 2316s we needed. Our accountant was actually impressed.</p>
+        <div class="author">Kevin Reyes</div>
+        <div class="author-role">Finance Director — Tech startup, BGC Taguig</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="quote">As a founder handling payroll myself, this was a game-changer. It just does it — correctly. I don't think about SSS and PhilHealth rates anymore.</p>
+        <div class="author">Tricia Lim</div>
+        <div class="author-role">CEO — 45-person BPO, Cebu City</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Why PayrollPH</div>
+    <h2>Better Than Outsourcing. Faster Than Doing It Yourself.</h2>
+    <div class="diff-grid">
+      <div class="diff-col old">
+        <h3>Manual / Outsourced Payroll</h3>
+        <div class="diff-items">
+          <div class="diff-item"><span class="x-icon">✕</span><span>3–5 day payroll processing cycle</span></div>
+          <div class="diff-item"><span class="x-icon">✕</span><span>Compliance risk when regulations change</span></div>
+          <div class="diff-item"><span class="x-icon">✕</span><span>High outsourcing fees per head, per month</span></div>
+          <div class="diff-item"><span class="x-icon">✕</span><span>No real-time visibility into payroll data</span></div>
+          <div class="diff-item"><span class="x-icon">✕</span><span>Employees wait for payslips via email or paper</span></div>
+          <div class="diff-item"><span class="x-icon">✕</span><span>Zero HR integration — payroll and people are siloed</span></div>
+        </div>
+      </div>
+      <div class="diff-col new">
+        <h3>PayrollPH</h3>
+        <div class="diff-items">
+          <div class="diff-item"><span class="y-icon">✓</span><span>Payroll closed in under 15 minutes</span></div>
+          <div class="diff-item"><span class="y-icon">✓</span><span>Automatic updates for BIR, SSS, PhilHealth, Pag-IBIG</span></div>
+          <div class="diff-item"><span class="y-icon">✓</span><span>Flat monthly fee — scales with your team</span></div>
+          <div class="diff-item"><span class="y-icon">✓</span><span>Live dashboard for finance and management</span></div>
+          <div class="diff-item"><span class="y-icon">✓</span><span>Instant digital payslips via mobile or email</span></div>
+          <div class="diff-item"><span class="y-icon">✓</span><span>Payroll + HR + compliance in one platform</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="border-bottom:none">
+    <div class="final-cta">
+      <div class="badge">Get Started Today</div>
+      <h2>Your Next Payroll Cycle Should Take 15 Minutes, Not 3 Days.</h2>
+      <p>Join over 1,200 Philippine companies that have already made the switch. No setup fees. No long contracts. Local support every step of the way.</p>
+      <div class="cta-buttons">
+        <button class="btn-primary">Start Free 30-Day Trial</button>
+        <button class="btn-secondary">Book a Demo →</button>
+        <button class="btn-ghost">Talk to a Payroll Expert</button>
+      </div>
+      <p style="margin-top:20px;font-size:12px;color:var(--color-text-tertiary)">No credit card required · Cancel anytime · Onboarding support included</p>
+    </div>
+  </div>
+
+</div>
